@@ -3,265 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Server</title>
+    <title>Abizzare SMP</title>
     <style>
-        /* Modern Dark Gamer Theme Styling */
         :root {
-            --primary-color: #00ff88;
-            --accent-color: #00bfff;
-            --bg-color: #0d0f12;
-            --card-bg: rgba(22, 27, 34, 0.8);
-            --text-color: #ffffff;
+            --primary: #00ff88;
+            --accent: #00bfff;
+            --bg: #0d0f12;
+            --card: rgba(22, 27, 34, 0.9);
+            --text: #ffffff;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: var(--bg);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
+            padding: 20px 10px;
             background: radial-gradient(circle at center, #1a222d 0%, #0d0f12 100%);
-            padding: 20px;
         }
 
-        /* Container with Smooth Fade-in Animation */
         .container {
             width: 100%;
-            max-width: 800px;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px; /* تحديد العرض عشان يناسب الموبايل */
             text-align: center;
-            animation: fadeIn 1.2s ease-out;
+            animation: fadeIn 0.8s ease-out;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Glow Header Animation */
-        h1 {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: glow 3s infinite alternate;
-        }
-
-        @keyframes glow {
-            0% { filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.4)); }
-            100% { filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.8)); }
-        }
-
-        /* Server Version Tag */
-        .version-badge {
-            display: inline-block;
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--primary-color);
-            border: 1px solid var(--primary-color);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            letter-spacing: 1px;
+        /* Banner Link Image */
+        .banner-link img {
+            width: 100%;
+            border-radius: 15px;
+            transition: transform 0.3s;
             margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
+        .banner-link img:hover { transform: scale(1.02); }
 
-        /* Server Description */
-        p.description {
-            font-size: 1.1rem;
-            color: #a0a6b1;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
+        h1 { font-size: 2.2rem; margin-bottom: 10px; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .version-badge { background: rgba(0, 255, 136, 0.1); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--primary); display: inline-block; margin-bottom: 15px; }
 
-        /* Server IP Box */
-        .ip-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(0, 255, 136, 0.3);
-            border-radius: 12px;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 450px;
-            margin: 0 auto 30px auto;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
-        }
+        .ip-box { background: #161b22; padding: 15px; border-radius: 12px; border: 1px solid #30363d; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .ip-text { font-family: monospace; color: var(--primary); }
+        .btn-copy { background: var(--accent); border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
 
-        .ip-text {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            letter-spacing: 1px;
-        }
+        .feature-card { background: #161b22; padding: 15px; border-radius: 12px; margin-bottom: 10px; text-align: left; border-left: 4px solid var(--primary); }
 
-        .btn-copy {
-            background: var(--accent-color);
-            color: #000;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s ease, transform 0.2s ease;
-        }
+        .btn-download { display: block; width: 100%; padding: 15px; background: linear-gradient(45deg, var(--primary), var(--accent)); color: #000; border: none; border-radius: 10px; font-weight: bold; text-decoration: none; margin-top: 20px; cursor: pointer; transition: 0.3s; }
+        .btn-download:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 255, 136, 0.4); }
 
-        .btn-copy:hover {
-            background: var(--primary-color);
-            transform: scale(1.05);
-        }
-
-        /* Server Highlights Grid */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 35px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 15px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-        }
-
-        .feature-card h3 {
-            color: var(--primary-color);
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
-
-        .feature-card p {
-            font-size: 0.9rem;
-            color: #888;
-        }
-
-        /* Download Section & Button */
-        .download-section {
-            margin-top: 20px;
-        }
-
-        .download-title {
-            font-size: 1rem;
-            color: #d1d5db;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .btn-download {
-            display: inline-block;
-            padding: 16px 40px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: #000;
-            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .btn-download:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 35px rgba(0, 255, 136, 0.8);
-        }
-
-        .btn-download:active {
-            transform: scale(0.98);
-        }
+        footer { margin-top: 30px; font-size: 0.8rem; color: #666; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Welcome to Server</h1>
-        <div class="version-badge">VERSION 1.20.1</div>
-        
-        <p class="description">
-            Step into an ultimate Minecraft experience! Our server offers custom gameplay, active community events, smooth performance, and unique adventures waiting for you.
-        </p>
+        <!-- مكان الصورة (اللينك) -->
+        <a href="YOUR_LINK_URL" class="banner-link">
+            <img src="YOUR_IMAGE_URL" alt="Server Banner">
+        </a>
 
-        <!-- Server IP Box -->
+        <h1>WELCOME TO A Bizarre/SMP</h1>
+        <div class="version-badge">VERSION 1.20.1</div>
+
         <div class="ip-box">
             <span class="ip-text" id="serverIp">abizzarezsmp.mcsh.io</span>
-            <button class="btn-copy" onclick="copyIP()">Copy IP</button>
+            <button class="btn-copy" onclick="copyIP()">Copy</button>
         </div>
 
-        <!-- مميزات السيرفر -->
-        <div class="features">
-            <div class="feature-card">
-                <h3>⚡ Zero Lag</h3>
-                <p>Optimized performance for smooth survival & PvP.</p>
-            </div>
-            <div class="feature-card">
-                <h3>🎮 Custom Mods</h3>
-                <p>Hand-picked mods for unique features and items.</p>
-            </div>
-            <div class="feature-card">
-                <h3>🌐 Active Community</h3>
-                <p>Join hundreds of players in daily events.</p>
-            </div>
-        </div>
+        <div class="feature-card"><h3>⚡ Zero Lag</h3></div>
+        <div class="feature-card"><h3>🎮 Custom Mods</h3></div>
+        <div class="feature-card"><h3>🌐 Active Community</h3></div>
 
-        <!-- قسم التحميل -->
-        <div class="download-section">
-            <p class="download-title">Download required mods to join the server:</p>
-            
-            <!-- حط رابط التحميل مكان الكلمة المكتوبة بين العلامتين -->
-            <a href="YOUR_DIRECT_FILE_URL_HERE" class="btn-download" download>
-                🚀 Download Server Mods
-            </a>
-        </div>
+        <a href="YOUR_DIRECT_FILE_URL_HERE" class="btn-download" download>
+            🚀 DOWNLOAD SERVER MODS
+        </a>
+
+        <footer>©VortexShadowDev All Rights Reserved</footer>
     </div>
 
     <script>
         function copyIP() {
-            const ipText = document.getElementById("serverIp").innerText;
-            navigator.clipboard.writeText(ipText).then(() => {
-                const copyBtn = document.querySelector(".btn-copy");
-                copyBtn.innerText = "Copied!";
-                copyBtn.style.background = "#00ff88";
-                setTimeout(() => {
-                    copyBtn.innerText = "Copy IP";
-                    copyBtn.style.background = "var(--accent-color)";
-                }, 2000);
-            });
+            navigator.clipboard.writeText("abizzarezsmp.mcsh.io");
+            alert("IP Copied!");
         }
     </script>
-
 </body>
 </html>
